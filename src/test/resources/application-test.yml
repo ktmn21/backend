@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/naryndrive_test
+    username: naryndrive
+    password: naryndrive
+  jpa:
+    show-sql: true
+  liquibase:
+    enabled: true

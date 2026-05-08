@@ -1,0 +1,9 @@
+spring:
+  jpa:
+    show-sql: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/naryndrive_dev
+logging:
+  level:
+    com.naryndrive: DEBUG
+    org.springframework.web.socket: DEBUG

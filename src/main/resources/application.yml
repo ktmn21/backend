@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: naryn-drive
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/naryndrive
+    username: ${DB_USERNAME:naryndrive}
+    password: ${DB_PASSWORD:naryndrive}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+app:
+  task:
+    expiry-hours: 2
+    max-radius-km: 15
+    default-radius-km: 5
+    max-active-per-device: 1
+  websocket:
+    allowed-origins: "*"
+  rate-limit:
+    task-create-per-minute: 5
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
